@@ -1,0 +1,663 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lima Sila Satu Kesatuan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Layout: menu atas tetap, enam layar berganti lewat hash. Ukuran huruf dan tombol membesar otomatis di layar lebar (PID).
+   Warna: lima warna sila (kuning, merah, hijau, biru, ungu) di atas latar biru tua dan putih kebiruan yang lembut. */
+:root{
+  --bg:#f3f6fc;--surface:#ffffff;--surface2:#e6ecf8;--ink:#14213d;--muted:#46557a;--line:#d0daee;
+  --s1:#f5c518;--o1:#1b1400;--s2:#d62f3a;--o2:#ffffff;--s3:#14884a;--o3:#ffffff;--s4:#2563eb;--o4:#ffffff;--s5:#8a3fd4;--o5:#ffffff;
+  --s1s:#fff1b8;--s2s:#ffdde0;--s3s:#cff1de;--s4s:#d8e5ff;--s5s:#ecd9fb;
+  --hero:#14213d;--hero-ink:#ffffff;--gold:#ffd23f;
+  --accent:#2563eb;--on-accent:#ffffff;--good:#0f7a41;--bad:#c4222d;--btn-shadow:rgba(20,33,61,.3);
+  --f-display:'Fredoka','Trebuchet MS',system-ui,sans-serif;--f-body:'Nunito','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1530;--surface:#172043;--surface2:#212c58;--ink:#eef2ff;--muted:#b3bde6;--line:#31407a;
+  --s1s:#4a3f12;--s2s:#4d2128;--s3s:#164430;--s4s:#1c3470;--s5s:#3b2260;
+  --hero:#0a1128;--accent:#6a9bff;--on-accent:#0d1530;--good:#3ddc84;--bad:#ff7b84;--btn-shadow:rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1530;--surface:#172043;--surface2:#212c58;--ink:#eef2ff;--muted:#b3bde6;--line:#31407a;
+  --s1s:#4a3f12;--s2s:#4d2128;--s3s:#164430;--s4s:#1c3470;--s5s:#3b2260;
+  --hero:#0a1128;--accent:#6a9bff;--on-accent:#0d1530;--good:#3ddc84;--bad:#ff7b84;--btn-shadow:rgba(0,0,0,.5);color-scheme:dark}
+@media(min-width:1200px){:root{font-size:118%}}
+@media(min-width:1800px){:root{font-size:138%}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.65 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:40}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0 0 .5em;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(2.2rem,7.5vw,3.9rem)}
+h2{font-size:clamp(1.7rem,5vw,2.4rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 .8em}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+button{font-family:inherit}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:3px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:10px;padding-top:10px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.2rem var(--f-display);color:var(--ink);text-decoration:none;min-width:0;flex:1}
+.logo{flex:0 0 auto;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--s1);color:var(--o1);display:grid;place-items:center}
+.logo svg{width:70%;height:70%}
+.pts{background:var(--s1);color:var(--o1);font-weight:800;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.fs{border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 12px;font-weight:800;cursor:pointer}
+.menu{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px}
+.menu a{flex:0 0 auto;padding:8px 18px;border-radius:999px;background:var(--surface2);color:var(--ink);text-decoration:none;font-weight:800}
+.menu a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+/* tombol */
+.btn{display:inline-block;font:600 1.1rem var(--f-display);background:var(--accent);color:var(--on-accent);border:0;border-radius:16px;padding:.7rem 1.5rem;min-height:3rem;box-shadow:0 4px 0 var(--btn-shadow);cursor:pointer;text-decoration:none;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn-shadow)}
+.btn.gold{background:var(--s1);color:var(--o1)}.btn.green{background:var(--s3);color:var(--o3)}
+.btn.ghost{background:transparent;color:inherit;border:3px solid currentColor;box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:default}
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);padding-block:2rem 2.8rem;position:relative;overflow:hidden;
+  background-image:radial-gradient(circle at 8% 20%,rgba(245,197,24,.22),transparent 38%),radial-gradient(circle at 92% 15%,rgba(214,47,58,.22),transparent 35%),radial-gradient(circle at 85% 90%,rgba(37,99,235,.28),transparent 40%),radial-gradient(circle at 10% 95%,rgba(20,136,74,.25),transparent 38%)}
+.hero-in{display:grid;gap:1.6rem;align-items:center;position:relative}
+@media(min-width:800px){.hero-in{grid-template-columns:1.1fr .9fr}}
+.chip{display:inline-block;background:var(--gold);color:#1b1400;font-weight:800;border-radius:999px;padding:4px 16px;font-size:.92rem;margin-bottom:14px}
+.lead{font-size:1.25rem;max-width:32ch;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero h1 .w{color:var(--gold)}
+/* pentagon */
+.penta{position:relative;width:min(100%,29rem);aspect-ratio:1;margin:0 auto;--lc:rgba(255,255,255,.45)}
+.penta.lt{--lc:var(--muted)}
+.pl{position:absolute;inset:0;width:100%;height:100%}
+.pl line{stroke:var(--lc);stroke-width:.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.1s ease forwards;animation-delay:calc(.8s + var(--k)*.08s);transition:stroke .3s,stroke-width .3s}
+.pl line.on{stroke:var(--gold);stroke-width:1.8}
+.penta.lt .pl line.on{stroke:var(--accent)}
+.pb{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--c);color:var(--oc);border:4px solid #fff;display:grid;place-items:center;padding:0;box-shadow:0 6px 16px rgba(0,0,0,.28);animation:pop .7s var(--d) backwards cubic-bezier(.3,1.6,.5,1),float 4.5s calc(1.5s + var(--d)) ease-in-out infinite}
+.pb svg{width:58%;height:58%}
+.pb b{position:absolute;right:-6%;bottom:-6%;width:1.55rem;height:1.55rem;border-radius:50%;background:#fff;color:#14213d;font-size:.85rem;display:grid;place-items:center}
+.pb.hl{box-shadow:0 0 0 6px var(--gold),0 8px 20px rgba(0,0,0,.3);z-index:2}
+.penta.lt .pb.hl{box-shadow:0 0 0 6px var(--accent),0 8px 20px rgba(0,0,0,.25)}
+.pc{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;font:700 clamp(.95rem,3.6vw,1.5rem) var(--f-display);line-height:1.1;animation:fade 1s 1.6s backwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(0)}}
+@keyframes float{50%{transform:translate(-50%,calc(-50% - 7px))}}
+@keyframes fade{from{opacity:0}}
+/* tile & kartu */
+.tiles{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:.5rem 0 2.4rem}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--ts);border-radius:22px;padding:1.1rem;transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}
+.tile .ic{width:3.4rem;height:3.4rem;border-radius:16px;background:var(--t);color:var(--ot);display:grid;place-items:center;margin-bottom:.6rem}
+.tile .ic svg{width:60%;height:60%}
+.tile h3{margin-bottom:.2em}.tile p{margin:0;color:var(--muted);font-size:.98rem}
+.view{padding-block:1.6rem 3rem}
+.view.home{padding:0 0 .6rem}
+.view.home>.wrap{padding-top:1.8rem}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:22px;padding:1.2rem;margin-bottom:1rem}
+.grid2{display:grid;gap:1.2rem;align-items:center}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.goal{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:3px solid var(--line);border-radius:18px;padding:.9rem 1rem;margin-bottom:.8rem}
+.goal .no{flex:0 0 2.4rem;height:2.4rem;border-radius:50%;background:var(--c);color:var(--oc);display:grid;place-items:center;font:700 1.2rem var(--f-display)}
+.goal p{margin:0}
+.callout{border-radius:18px;padding:1rem 1.2rem;margin:.9rem 0}
+.c1{background:var(--s1s)}.c2{background:var(--s2s)}.c3{background:var(--s3s)}.c4{background:var(--s4s)}.c5{background:var(--s5s)}
+details.tn{background:var(--surface);border:3px solid var(--line);border-radius:16px;padding:.8rem 1.1rem;margin-top:1.2rem}
+details.tn summary{font-weight:800;cursor:pointer}
+/* tab */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.tab{flex:0 0 auto;font:600 1.05rem var(--f-display);border:3px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:.55rem 1.2rem;min-height:3rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* kartu sila */
+.sgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.sc{border-radius:22px;background:var(--surface);border:3px solid var(--c);overflow:hidden}
+.sc>button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--c);color:var(--oc);border:0;padding:.9rem 1rem;cursor:pointer;min-height:5rem}
+.sc .bd{flex:0 0 3.6rem;height:3.6rem;border-radius:50%;background:#fff;color:#14213d;display:grid;place-items:center}
+.sc .bd svg{width:62%;height:62%}
+.sc>button small{display:block;font-weight:800;opacity:.9}
+.sc>button strong{font:700 1.15rem/1.2 var(--f-display)}
+.sc .more{padding:0 1rem;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.sc.open .more{max-height:40rem;padding:1rem}
+.sc .more p{margin:0 0 .6em}
+.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.9rem;margin-bottom:.3rem}
+/* rantai */
+.cap{min-height:11rem}
+.cap h3{margin-bottom:.3em}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;margin-top:.6rem}
+.dots{display:flex;gap:6px;margin:.4rem 0 .8rem}
+.dots i{width:.8rem;height:.8rem;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* satu kegiatan */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:.6rem 0 1rem}
+.chip5{font:600 1.05rem var(--f-display);border:3px solid var(--c);background:var(--surface);color:var(--ink);border-radius:999px;padding:.5rem 1.1rem;min-height:3rem;cursor:pointer}
+.chip5[aria-pressed="true"]{background:var(--c);color:var(--oc)}
+.rows{display:grid;gap:.7rem}
+.rw{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:.8rem 1rem;background:var(--soft);opacity:.5;transition:opacity .3s,transform .3s}
+.rw.lit{opacity:1;transform:scale(1.015);box-shadow:0 0 0 4px var(--c)}
+.rw .nn{flex:0 0 2.2rem;height:2.2rem;border-radius:50%;background:var(--c);color:var(--oc);display:grid;place-items:center;font:700 1.1rem var(--f-display)}
+.rw p{margin:0}
+/* rumah */
+.house{max-width:34rem;margin:0 auto;padding-top:1rem}
+.roofw{transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,1.4,.5,1),opacity 1s;position:relative;z-index:2}
+.flag{text-align:center;font:700 1.05rem var(--f-display);background:var(--surface);border:3px solid var(--ink);border-radius:12px;padding:.2rem .8rem;width:max-content;max-width:90%;margin:0 auto -.4rem;position:relative;z-index:3}
+.roof{height:5.5rem;background:#b3262f;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.pillars{display:flex;gap:.5rem;align-items:flex-end;height:15rem;padding:0 .4rem}
+.pil{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.3rem;padding:.8rem .2rem;border:3px solid var(--c);background:var(--c);color:var(--oc);border-radius:12px 12px 0 0;cursor:pointer;position:relative;transform-origin:bottom;transition:transform .6s cubic-bezier(.4,1.4,.5,1),opacity .5s,background .4s;overflow:hidden}
+.pil svg{width:62%;max-width:3.2rem;height:auto}
+.pil b{font:700 1rem var(--f-display)}
+.pil small{font-weight:800;font-size:.78rem}
+.pil.off{transform:scaleY(.22);opacity:.35;background:transparent;border-style:dashed}
+.pil.off svg,.pil.off b{opacity:0}
+.pil.crack{animation:shake .5s 2}
+.pil.crack::after{content:"";position:absolute;left:46%;top:0;width:9%;height:100%;background:rgba(0,0,0,.5);clip-path:polygon(30% 0,70% 0,40% 25%,80% 45%,30% 70%,70% 100%,20% 100%,60% 70%,10% 45%,60% 25%)}
+@keyframes shake{25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+.base{height:1.3rem;background:var(--muted);border-radius:6px;margin:0}
+.house.fall .pillars{opacity:.8}
+.meter{height:1.5rem;border-radius:99px;background:var(--surface2);overflow:hidden;margin:.3rem 0}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .7s,background .5s}
+.note{border-radius:14px;padding:.7rem 1rem;margin-top:.6rem;background:var(--soft);border-left:8px solid var(--c)}
+/* keputusan */
+.bars{display:grid;gap:.5rem;margin:.6rem 0 1rem}
+.br{display:grid;grid-template-columns:2.6rem 1fr 3.4rem;gap:.6rem;align-items:center}
+.br .bd{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--c);color:var(--oc);display:grid;place-items:center}
+.br .bd svg{width:62%;height:62%}
+.br .tr{height:1.2rem;border-radius:99px;background:var(--surface2);overflow:hidden}
+.br .tr i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s cubic-bezier(.3,1.2,.5,1)}
+.br span{font-weight:800;text-align:right}
+.dl{font-weight:800;font-size:.9rem}
+.dl.up{color:var(--good)}.dl.dn{color:var(--bad)}
+/* permainan */
+.prog{display:flex;align-items:center;gap:12px;font-weight:800;margin-bottom:.6rem}
+.pbar{flex:1;height:.9rem;border-radius:99px;background:var(--surface2);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--s3);border-radius:99px;transition:width .3s}
+.qtext{font-size:1.3rem;font-weight:800;line-height:1.5}
+.opts{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));margin-top:.6rem}
+.opt{font:800 1.08rem var(--f-body);text-align:left;padding:.9rem 1rem;border-radius:14px;border:3px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:3.6rem}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--s3s)}.opt.no{border-color:var(--bad);background:var(--s2s)}
+.sb{font:700 1.05rem var(--f-display);border:3px solid var(--c);background:var(--c);color:var(--oc);border-radius:14px;padding:.7rem .8rem;min-height:3.6rem;cursor:pointer;text-align:left}
+.sb[disabled]{opacity:.5}.sb.ok{outline:5px solid var(--good);opacity:1}.sb.no{outline:5px solid var(--bad);opacity:1}
+.sit{font-size:1.25rem;font-weight:800;background:var(--surface2);border-radius:16px;padding:1rem 1.2rem}
+.fb{border-radius:14px;padding:.8rem 1rem;margin-top:.8rem;font-weight:700}
+.fb.good{background:var(--s3s)}.fb.bad{background:var(--s2s)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.6rem;margin:.8rem 0}
+.slot{min-height:4.6rem;border:3px dashed var(--line);border-radius:14px;display:flex;align-items:center;gap:8px;padding:.4rem .7rem;font-weight:800}
+.slot.f{border-style:solid;border-color:var(--c);background:var(--c);color:var(--oc);animation:pop2 .4s}
+.slot em{font:700 1.4rem var(--f-display);font-style:normal;opacity:.6}
+.slot.f em{opacity:1}
+@keyframes pop2{from{transform:scale(.85)}}
+.ch{font:700 1rem var(--f-display);border:3px solid var(--c);background:var(--surface);color:var(--ink);border-radius:14px;padding:.7rem 1rem;min-height:3.4rem;cursor:pointer;text-align:left}
+.ch.shk{animation:shake .4s}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem}
+.res{text-align:center;padding:.6rem 0}
+.stars{display:flex;justify-content:center;gap:8px;margin:.6rem 0}
+.stars svg{width:3.6rem;height:3.6rem}.stars .s{fill:var(--surface2);stroke:var(--line);stroke-width:2}.stars .s.on{fill:var(--s1);stroke:#a67c00}
+.big{font:700 2.1rem var(--f-display)}
+/* penutup */
+.sel{display:grid;gap:.6rem;margin:.6rem 0 1rem}
+.sel label{display:grid;gap:.2rem;font-weight:800;border-radius:14px;padding:.6rem .8rem;background:var(--soft);border-left:8px solid var(--c)}
+select,textarea{font:700 1rem var(--f-body);color:var(--ink);background:var(--surface);border:3px solid var(--line);border-radius:12px;padding:.6rem .7rem;width:100%;min-height:3rem}
+textarea{min-height:6rem;font-weight:400}
+.janji{border-radius:22px;padding:1.2rem;background:var(--surface);border:4px solid var(--gold);margin-top:1rem}
+.janji h3{text-align:center}
+.jl{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:.5rem .8rem;margin:.4rem 0;background:var(--soft)}
+.jl i{flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--c);color:var(--oc);display:grid;place-items:center;font:700 1rem var(--f-display);font-style:normal}
+.scale{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.scale button{font:800 1rem var(--f-body);padding:.8rem;border-radius:14px;border:3px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:3.2rem}
+.scale button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ck{display:flex;gap:12px;align-items:center;padding:.4rem 0;font-weight:700}
+.ck input{width:1.7rem;height:1.7rem;accent-color:var(--s3);flex:0 0 auto}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:11px;height:17px;animation:fall 2.3s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(720deg)}}
+footer{padding:1rem 0 2rem;color:var(--muted);font-size:.9rem;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="bar1">
+    <a class="brand" href="#beranda"><span class="logo" id="logo"></span><span>Lima Sila Satu Kesatuan</span></a>
+    <div class="pts" aria-live="polite">Poin <b id="ptsTotal">0</b></div>
+    <button class="fs" id="fsBtn" aria-label="Layar penuh">Layar Penuh</button>
+  </div>
+  <nav class="menu" aria-label="Menu utama">
+    <a href="#beranda" data-v="beranda">Beranda</a>
+    <a href="#tujuan" data-v="tujuan">Tujuan</a>
+    <a href="#materi" data-v="materi">Materi</a>
+    <a href="#simulasi" data-v="simulasi">Simulasi</a>
+    <a href="#main" data-v="main">Main</a>
+    <a href="#penutup" data-v="penutup">Penutup</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- BERANDA -->
+<section id="v-beranda" class="view home">
+  <div class="hero"><div class="wrap hero-in">
+    <div>
+      <span class="chip">Pendidikan Pancasila · Kelas 6 · Fase C · TA 2026/2027</span>
+      <h1>Belajar Pancasila dengan <span class="w">Menyenangkan</span></h1>
+      <p class="lead">Lima sila, satu kesatuan. Ayo buktikan bahwa semuanya saling terhubung!</p>
+      <div class="cta"><a class="btn gold" href="#materi">Mulai Belajar</a><a class="btn ghost" href="#tujuan">Tujuan Belajar</a></div>
+    </div>
+    <div id="heroP" class="penta"></div>
+  </div></div>
+  <div class="wrap">
+    <h2>Pilih Menu</h2>
+    <div class="tiles">
+      <a class="tile" href="#tujuan" style="--t:var(--s4);--ot:var(--o4);--ts:var(--s4s)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div><h3>Tujuan Belajar</h3><p>Apa yang akan kamu kuasai.</p></a>
+      <a class="tile" href="#materi" style="--t:var(--s3);--ot:var(--o3);--ts:var(--s3s)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><h3>Materi</h3><p>Kenali sila dan keterkaitannya.</p></a>
+      <a class="tile" href="#simulasi" style="--t:var(--s2);--ot:var(--o2);--ts:var(--s2s)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10M19 10v10M12 10v10"/></svg></div><h3>Simulasi</h3><p>Rumah Pancasila dan keputusan kelas.</p></a>
+      <a class="tile" href="#main" style="--t:var(--s1);--ot:var(--o1);--ts:var(--s1s)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10v5M5.5 12.5h5"/></svg></div><h3>Main dan Kuis</h3><p>Tiga permainan seru.</p></a>
+      <a class="tile" href="#penutup" style="--t:var(--s5);--ot:var(--o5);--ts:var(--s5s)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 5h12l-2.5 4L18 13H6"/></svg></div><h3>Penutup</h3><p>Refleksi dan janji lima sila.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- TUJUAN -->
+<section id="v-tujuan" class="view" hidden><div class="wrap">
+  <h2>Tujuan Pembelajaran</h2>
+  <div class="callout c4"><h3>Pertanyaan pemantik</h3><p style="margin:0">Kalau satu sila Pancasila hilang, apa yang terjadi pada sila-sila yang lain?</p></div>
+  <p><b>Peserta didik mampu menjelaskan keterkaitan sila-sila dalam Pancasila sebagai satu kesatuan yang utuh.</b> Artinya, setelah belajar aku bisa:</p>
+  <div class="goal" style="--c:var(--s1);--oc:var(--o1)"><span class="no">1</span><p>Menyebutkan kelima sila beserta lambangnya.</p></div>
+  <div class="goal" style="--c:var(--s2);--oc:var(--o2)"><span class="no">2</span><p>Menjelaskan bagaimana satu sila menguatkan sila yang lain.</p></div>
+  <div class="goal" style="--c:var(--s3);--oc:var(--o3)"><span class="no">3</span><p>Menunjukkan bahwa satu kegiatan sehari-hari bisa memuat kelima sila.</p></div>
+  <div class="goal" style="--c:var(--s4);--oc:var(--o4)"><span class="no">4</span><p>Menjelaskan akibatnya bila satu sila diabaikan.</p></div>
+  <div class="goal" style="--c:var(--s5);--oc:var(--o5)"><span class="no">5</span><p>Memilih sikap yang menguatkan kelima sila dalam kehidupan di sekolah.</p></div>
+  <div class="callout c1"><h3>Aku berhasil kalau</h3><p style="margin:0">aku bisa menjelaskan keterkaitan sila dengan kata-kataku sendiri dan memberi satu contoh nyata kepada temanku.</p></div>
+  <details class="tn"><summary>Catatan untuk guru</summary>
+    <p style="margin-top:.6rem"><b>Alur pembelajaran mendalam:</b> Memahami (Materi), Mengaplikasi (Simulasi dan Permainan), Merefleksi (Penutup). Pembelajaran dirancang berkesadaran, bermakna, dan menggembirakan.</p>
+    <p><b>Untuk PID:</b> tekan "Layar Penuh", lalu mintalah siswa maju bergantian menekan tiang di Rumah Pancasila atau memilih keputusan di simulasi kelas. Tombol dan huruf otomatis membesar di layar lebar.</p>
+    <p style="margin:0"><b>Saran waktu:</b> sekitar dua pertemuan. Pertemuan pertama untuk Materi dan Simulasi, pertemuan kedua untuk Permainan dan Refleksi.</p>
+  </details>
+  <p style="margin-top:1.4rem"><a class="btn" href="#materi">Ke Materi</a></p>
+</div></section>
+
+<!-- MATERI -->
+<section id="v-materi" class="view" hidden><div class="wrap">
+  <h2>Materi Inti</h2>
+  <div class="tabs" role="tablist" aria-label="Bagian materi">
+    <button class="tab" role="tab" data-grp="mat" data-p="a" aria-selected="true">1 Kenalan 5 Sila</button>
+    <button class="tab" role="tab" data-grp="mat" data-p="b" aria-selected="false">2 Saling Berkaitan</button>
+    <button class="tab" role="tab" data-grp="mat" data-p="c" aria-selected="false">3 Satu Kegiatan, Lima Sila</button>
+  </div>
+
+  <div class="pn" data-grp="mat" data-p="a">
+    <p>Ketuk setiap kartu untuk membuka penjelasannya.</p>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+
+  <div class="pn" data-grp="mat" data-p="b" hidden>
+    <div class="card">
+      <p style="margin:0">Lima sila itu seperti lima jari tangan. Setiap jari berbeda tugasnya, tetapi baru kuat ketika bekerja bersama saat menggenggam. Tekan <b>Berikutnya</b> dan lihat garis yang menghubungkan sila-sila.</p>
+    </div>
+    <div class="grid2">
+      <div id="chainP" class="penta lt"></div>
+      <div class="card cap">
+        <div class="dots" id="chDots"></div>
+        <div id="chCap"></div>
+        <div class="ctrls">
+          <button class="btn ghost" id="chPrev" style="color:var(--ink)">Sebelumnya</button>
+          <button class="btn" id="chNext">Berikutnya</button>
+          <button class="btn gold" id="chAuto">Putar Otomatis</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pn" data-grp="mat" data-p="c" hidden>
+    <div class="card">
+      <h3>Contoh: kerja bakti membersihkan kelas</h3>
+      <p>Satu kegiatan sederhana ternyata memuat kelima sila. Ketuk setiap sila untuk menyorot perannya.</p>
+      <div class="chips" id="actChips"></div>
+      <div class="rows" id="actRows"></div>
+      <button class="btn gold" id="actAll" style="margin-top:1rem">Sorot Semua</button>
+    </div>
+    <div class="callout c3"><b>Kesimpulan:</b> kelima sila hadir bersamaan dalam satu kegiatan. Itu tandanya Pancasila adalah satu kesatuan yang utuh, bukan lima aturan yang berdiri sendiri.</div>
+    <p><a class="btn" href="#simulasi">Lanjut ke Simulasi</a></p>
+  </div>
+</div></section>
+
+<!-- SIMULASI -->
+<section id="v-simulasi" class="view" hidden><div class="wrap">
+  <h2>Simulasi</h2>
+  <div class="tabs" role="tablist" aria-label="Pilih simulasi">
+    <button class="tab" role="tab" data-grp="sim" data-p="a" aria-selected="true">Rumah Pancasila</button>
+    <button class="tab" role="tab" data-grp="sim" data-p="b" aria-selected="false">Keputusan Kelas</button>
+  </div>
+
+  <div class="pn" data-grp="sim" data-p="a">
+    <div class="card">
+      <p style="margin:0">Setiap tiang adalah satu sila. Ketuk tiang untuk <b>melepasnya</b>, ketuk lagi untuk memasangnya kembali. Amati apa yang terjadi pada atap dan tiang di sebelahnya.</p>
+    </div>
+    <div class="grid2">
+      <div class="house" id="house">
+        <div class="roofw" id="roof"><div class="flag">Indonesia Rukun dan Sejahtera</div><div class="roof"></div></div>
+        <div class="pillars" id="pillars"></div>
+        <div class="base"></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:.8rem">
+          <b>Kekuatan rumah: <span id="hStat"></span></b>
+          <div class="meter"><i id="hMeter"></i></div>
+          <button class="btn gold" id="hReset" style="margin-top:.4rem">Pasang Semua Tiang</button>
+        </div>
+        <div id="hNotes" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pn" data-grp="sim" data-p="b" hidden><div class="card"><div id="kdBox"></div></div></div>
+</div></section>
+
+<!-- MAIN -->
+<section id="v-main" class="view" hidden><div class="wrap">
+  <h2>Main dan Kuis</h2>
+  <p>Kumpulkan poin. Jumlahnya tampil di pojok kanan atas.</p>
+  <div class="tabs" role="tablist" aria-label="Pilih permainan">
+    <button class="tab" role="tab" data-grp="gm" data-p="quiz" aria-selected="true">Kuis Kilat</button>
+    <button class="tab" role="tab" data-grp="gm" data-p="order" aria-selected="false">Susun Urutan</button>
+    <button class="tab" role="tab" data-grp="gm" data-p="det" aria-selected="false">Detektif Sila</button>
+  </div>
+  <div class="pn card" data-grp="gm" data-p="quiz"><div id="quizBox"></div></div>
+  <div class="pn card" data-grp="gm" data-p="order" hidden><div id="orderBox"></div></div>
+  <div class="pn card" data-grp="gm" data-p="det" hidden><div id="detBox"></div></div>
+</div></section>
+
+<!-- PENUTUP -->
+<section id="v-penutup" class="view" hidden><div class="wrap">
+  <h2>Penutup dan Refleksi</h2>
+  <div class="card" style="text-align:center">
+    <p style="margin:0">Total poin yang kamu kumpulkan</p>
+    <div class="big" style="color:var(--s2);font-size:3rem" id="ptsEnd">0</div>
+    <a class="btn green" href="#main">Main Lagi</a>
+  </div>
+  <h3>Yang sudah kita pelajari</h3>
+  <div class="callout c1"><b>Sila saling menjiwai.</b> Percaya kepada Tuhan menumbuhkan kasih kepada sesama, lalu persatuan, musyawarah, dan keadilan.</div>
+  <div class="callout c2"><b>Satu kegiatan, lima sila.</b> Kerja bakti sederhana pun memuat kelima sila sekaligus.</div>
+  <div class="callout c3"><b>Kalau satu sila diabaikan,</b> sila lain ikut goyah. Karena itu Pancasila adalah satu kesatuan yang utuh.</div>
+
+  <div class="card" style="margin-top:1.2rem">
+    <h3>Janji Lima Sila</h3>
+    <p>Pilih satu sikap yang akan kamu lakukan untuk setiap sila, lalu buat kartu janjimu.</p>
+    <div class="sel" id="selBox"></div>
+    <button class="btn gold" id="mkJanji">Buat Kartu Janji</button>
+    <div class="janji" id="janji" hidden></div>
+  </div>
+
+  <div class="card">
+    <h3>Refleksiku</h3>
+    <p><b>Aku sudah bisa:</b></p>
+    <label class="ck"><input type="checkbox"> Menyebutkan kelima sila dan lambangnya</label>
+    <label class="ck"><input type="checkbox"> Menjelaskan bahwa sila-sila saling berkaitan</label>
+    <label class="ck"><input type="checkbox"> Memberi contoh kegiatan yang memuat lima sila</label>
+    <p id="ckOut" style="font-weight:800">0 dari 3 sudah bisa</p>
+    <p style="margin-top:1rem"><b>Seberapa paham aku hari ini?</b></p>
+    <div class="scale" id="scale">
+      <button aria-pressed="false">Perlu belajar lagi</button><button aria-pressed="false">Mulai paham</button><button aria-pressed="false">Paham</button><button aria-pressed="false">Siap mengajari teman</button>
+    </div>
+    <div id="scaleMsg" class="fb good" hidden></div>
+    <p style="margin-top:1rem"><label for="note"><b>Tulis satu kalimat: apa yang terjadi kalau satu sila diabaikan?</b></label></p>
+    <textarea id="note" placeholder="Tulis dengan kata-kataku sendiri..."></textarea>
+    <button class="btn" id="saveR" style="margin-top:.8rem">Selesai Refleksi</button>
+    <div id="saveMsg" class="fb good" hidden>Terima kasih sudah merefleksi. Tunjukkan jawabanmu kepada gurumu ya!</div>
+  </div>
+  <p><a class="btn ghost" style="color:var(--ink)" href="#beranda">Kembali ke Beranda</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">Media Pembelajaran Interaktif · Pendidikan Pancasila Kelas 6 · Fase C · Tahun Ajaran 2026/2027</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ICO={
+ 1:'<polygon points="32,5 39,24 59,24 43,36 49,55 32,43.5 15,55 21,36 5,24 25,24" fill="currentColor"/>',
+ 2:'<rect x="5" y="14" width="34" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="6"/><rect x="25" y="28" width="34" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="6"/>',
+ 3:'<rect x="29" y="38" width="6" height="19" rx="2" fill="currentColor"/><circle cx="19" cy="31" r="11" fill="currentColor"/><circle cx="45" cy="31" r="11" fill="currentColor"/><circle cx="32" cy="20" r="13" fill="currentColor"/><circle cx="32" cy="34" r="10" fill="currentColor"/>',
+ 4:'<path d="M7 9c0 15 8 21 17 21M57 9c0 15-8 21-17 21" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M19 27h26l-3 21c-1 6-5 10-10 10s-9-4-10-10z" fill="currentColor"/>',
+ 5:'<path d="M18 58C18 40 20 24 28 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="18" rx="3" ry="6.5" transform="rotate(25 24 18)" fill="currentColor"/><ellipse cx="19" cy="28" rx="3" ry="6.5" transform="rotate(-25 19 28)" fill="currentColor"/><ellipse cx="25" cy="34" rx="3" ry="6.5" transform="rotate(25 25 34)" fill="currentColor"/><ellipse cx="18" cy="43" rx="3" ry="6.5" transform="rotate(-25 18 43)" fill="currentColor"/><path d="M45 58V40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="45" cy="34" r="7" fill="currentColor"/><circle cx="38" cy="27" r="6" fill="currentColor"/><circle cx="52" cy="27" r="6" fill="currentColor"/>'};
+const ico=n=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[n]}</svg>`;
+const S=[
+ {nama:'Ketuhanan Yang Maha Esa',pendek:'Ketuhanan',lambang:'Bintang',arti:'Kita percaya kepada Tuhan Yang Maha Esa dan menghormati teman yang beribadah menurut agamanya.',contoh:'Berdoa sebelum belajar, tidak mengejek teman yang beribadah dengan cara berbeda.'},
+ {nama:'Kemanusiaan yang Adil dan Beradab',pendek:'Kemanusiaan',lambang:'Rantai',arti:'Kita menyayangi sesama manusia dan memperlakukan semua orang dengan adil dan sopan.',contoh:'Menolong teman yang jatuh, tidak merundung, berbicara dengan santun.'},
+ {nama:'Persatuan Indonesia',pendek:'Persatuan',lambang:'Pohon Beringin',arti:'Kita rukun dan bersatu walau berbeda suku, agama, dan bahasa daerah.',contoh:'Bermain bersama teman dari daerah lain, mengikuti upacara bendera dengan khidmat.'},
+ {nama:'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan',pendek:'Musyawarah',lambang:'Kepala Banteng',arti:'Keputusan diambil bersama lewat musyawarah. Kita mau mendengar pendapat orang lain dan menghormati hasilnya.',contoh:'Memilih ketua kelas, rapat kelas, menerima hasil musyawarah.'},
+ {nama:'Keadilan Sosial bagi Seluruh Rakyat Indonesia',pendek:'Keadilan',lambang:'Padi dan Kapas',arti:'Semua orang mendapat hak dan kewajiban yang adil, sehingga hidup bersama menjadi sejahtera.',contoh:'Berbagi bekal, membagi tugas piket dengan adil, tidak mengambil hak teman.'}];
+const sv=i=>`--c:var(--s${i+1});--oc:var(--o${i+1});--soft:var(--s${i+1}s)`;
+
+/* poin */
+const sc={quiz:0,order:0,det:0,sim1:0,sim2:0};
+function updPts(){const t=Object.values(sc).reduce((a,b)=>a+b,0);$('#ptsTotal').textContent=t;$('#ptsEnd').textContent=t}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const b=document.createElement('div');b.className='confetti';
+  for(let i=0;i<40;i++){const p=document.createElement('i');p.style.cssText=`left:${rand(0,100)}%;background:var(--s${i%5+1});animation-delay:${(Math.random()*.5).toFixed(2)}s;--x:${rand(-90,90)}px`;b.appendChild(p)}
+  document.body.appendChild(b);setTimeout(()=>b.remove(),3200)}
+const starSvg=on=>`<svg viewBox="0 0 24 24"><path class="s${on?' on':''}" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>`;
+const starRow=n=>`<div class="stars">${[0,1,2].map(i=>starSvg(i<n)).join('')}</div>`;
+
+/* pentagon */
+const POS=[[50,14],[86,41],[72,84],[28,84],[14,41]];
+function penta(el,center,interactive){
+  let l='';for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)l+=`<line id="${el.id}-l${i}${j}" x1="${POS[i][0]}" y1="${POS[i][1]}" x2="${POS[j][0]}" y2="${POS[j][1]}" style="--k:${i+j}"/>`;
+  const tag=interactive?'button':'div';
+  el.innerHTML=`<svg class="pl" viewBox="0 0 100 100" aria-hidden="true">${l}</svg>`+
+   S.map((s,i)=>`<${tag} class="pb" id="${el.id}-b${i}" role="img" aria-label="Sila ${i+1}: ${s.pendek}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--c:var(--s${i+1});--oc:var(--o${i+1});--d:${(i*.2).toFixed(1)}s">${ico(i+1)}<b>${i+1}</b></${tag}>`).join('')+
+   `<div class="pc">${center}</div>`}
+function hl(id,pairs,nodes){
+  $$(`#${id} .pl line`).forEach(x=>x.classList.remove('on'));$$(`#${id} .pb`).forEach(x=>x.classList.remove('hl'));
+  pairs.forEach(([a,b])=>$(`#${id}-l${Math.min(a,b)}${Math.max(a,b)}`).classList.add('on'));
+  nodes.forEach(n=>$(`#${id}-b${n}`).classList.add('hl'))}
+
+/* tampilan awal */
+$('#logo').innerHTML=ico(1);
+penta($('#heroP'),'Pancasila');
+penta($('#chainP'),'Satu<br>Kesatuan');
+if(!document.documentElement.requestFullscreen)$('#fsBtn').hidden=true;
+$('#fsBtn').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
+
+/* navigasi */
+const V=['beranda','tujuan','materi','simulasi','main','penutup'];
+function route(){let h=(location.hash||'').slice(1);if(!V.includes(h))h='beranda';
+  V.forEach(v=>{$('#v-'+v).hidden=v!==h});
+  $$('.menu a').forEach(a=>{a.dataset.v===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+$$('.tab').forEach(b=>b.onclick=()=>{const g=b.dataset.grp,p=b.dataset.p;
+  $$(`.tab[data-grp="${g}"]`).forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$(`.pn[data-grp="${g}"]`).forEach(e=>e.hidden=e.dataset.p!==p)});
+function gotoTab(g,p){const b=$(`.tab[data-grp="${g}"][data-p="${p}"]`);if(b)b.click()}
+
+/* kartu sila */
+$('#sgrid').innerHTML=S.map((s,i)=>`<div class="sc" style="${sv(i)}">
+  <button aria-expanded="false"><span class="bd" style="color:var(--c)">${ico(i+1)}</span><span><small>Sila ke-${i+1} · ${s.lambang}</small><strong>${s.nama}</strong></span></button>
+  <div class="more"><span class="tag">Artinya</span><p>${s.arti}</p><span class="tag">Contoh perilaku</span><p>${s.contoh}</p></div></div>`).join('');
+$$('.sc>button').forEach(b=>b.onclick=()=>{const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'))});
+
+/* rantai keterkaitan */
+const CH=[
+ {h:'Lima jari, satu tangan',d:'Semua sila berbeda isinya, tetapi saling terhubung. Garis-garis akan muncul satu per satu.',pairs:[],nodes:[]},
+ {h:'Sila 1 menjiwai sila 2',d:'Karena percaya kepada Tuhan, kita belajar menyayangi sesama manusia serta berlaku adil dan sopan kepada siapa saja.',pairs:[[0,1]],nodes:[0,1]},
+ {h:'Sila 2 menguatkan sila 3',d:'Manusia yang adil dan beradab menghargai perbedaan. Dari sinilah rasa persatuan tumbuh.',pairs:[[1,2]],nodes:[1,2]},
+ {h:'Sila 3 mengantar ke sila 4',d:'Karena bersatu, kita mau duduk bersama dan bermusyawarah, bukan memaksakan kehendak.',pairs:[[2,3]],nodes:[2,3]},
+ {h:'Sila 4 menuju sila 5',d:'Musyawarah yang bijak menghasilkan keputusan yang adil, sehingga semua orang ikut merasakan manfaatnya.',pairs:[[3,4]],nodes:[3,4]},
+ {h:'Sila 5 kembali ke sila 1',d:'Ketika keadilan dirasakan semua orang, kita bersyukur dan makin taat kepada Tuhan. Lingkarannya kembali ke sila pertama.',pairs:[[4,0]],nodes:[4,0]},
+ {h:'Semua sila saling terhubung',d:'Setiap sila berhubungan dengan semua sila lainnya. Jika satu sila lemah, yang lain ikut terpengaruh. Itulah satu kesatuan yang utuh.',pairs:(()=>{const a=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)a.push([i,j]);return a})(),nodes:[0,1,2,3,4]}];
+let ch=0,chT=null;
+function showCh(i){ch=Math.max(0,Math.min(CH.length-1,i));const c=CH[ch];
+  $('#chCap').innerHTML=`<h3>${c.h}</h3><p>${c.d}</p>`;
+  $('#chDots').innerHTML=CH.map((_,k)=>`<i class="${k<=ch?'on':''}"></i>`).join('');
+  hl('chainP',c.pairs,c.nodes);$('#chPrev').disabled=ch===0;$('#chNext').disabled=ch===CH.length-1;
+  if(ch===CH.length-1)stopAuto()}
+function stopAuto(){if(chT){clearInterval(chT);chT=null}$('#chAuto').textContent='Putar Otomatis'}
+$('#chPrev').onclick=()=>{stopAuto();showCh(ch-1)};
+$('#chNext').onclick=()=>{stopAuto();showCh(ch+1)};
+$('#chAuto').onclick=()=>{if(chT){stopAuto();return}if(ch>=CH.length-1)showCh(0);
+  $('#chAuto').textContent='Berhenti';chT=setInterval(()=>showCh(ch+1),4200)};
+showCh(0);
+
+/* satu kegiatan */
+const ACT=['Sebelum mulai, kelas berdoa bersama agar pekerjaan lancar. Teman yang berbeda agama saling menghormati.','Kita membantu teman yang kesulitan mengangkat meja dan berbicara dengan sopan, tanpa membeda-bedakan.','Semua ikut membersihkan, tidak peduli suku atau daerah asalnya. Kelas menjadi kompak.','Pembagian tugas diputuskan lewat musyawarah. Semua boleh memberi pendapat.','Tugas dibagi adil sesuai kemampuan, dan kelas yang bersih dinikmati bersama.'];
+$('#actChips').innerHTML=S.map((s,i)=>`<button class="chip5" style="${sv(i)}" aria-pressed="false" data-i="${i}">Sila ${i+1} ${s.pendek}</button>`).join('');
+$('#actRows').innerHTML=ACT.map((t,i)=>`<div class="rw" id="rw${i}" style="${sv(i)}"><span class="nn">${i+1}</span><p>${t}</p></div>`).join('');
+function lit(i,on){$(`#rw${i}`).classList.toggle('lit',on);$(`.chip5[data-i="${i}"]`).setAttribute('aria-pressed',on)}
+$$('.chip5').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;lit(i,!$(`#rw${i}`).classList.contains('lit'))});
+$('#actAll').onclick=()=>{const all=$$('.rw.lit').length===5;S.forEach((_,i)=>lit(i,!all));$('#actAll').textContent=all?'Sorot Semua':'Hapus Sorotan'};
+
+/* rumah pancasila */
+const HM=['Kita kehilangan pegangan nilai. Rasa sayang kepada sesama (sila 2) kehilangan alasan, dan kejujuran saat bermusyawarah (sila 4) mudah dilanggar.','Orang boleh berbuat kasar tanpa rasa bersalah. Persatuan (sila 3) menjadi rapuh dan keadilan (sila 5) mudah dilanggar.','Perbedaan berubah menjadi sumber pertengkaran. Musyawarah (sila 4) sulit karena orang tidak mau saling mendengar.','Keputusan dipaksakan oleh sebagian orang. Rasa adil (sila 5) hilang dan persatuan (sila 3) retak.','Ada orang yang selalu dirugikan. Mereka sulit bersatu (sila 3) dan sulit dihormati sebagai sesama manusia (sila 2).'];
+const house={on:[1,1,1,1,1],tried:new Set(),awarded:false};
+$('#pillars').innerHTML=S.map((s,i)=>`<button class="pil" data-i="${i}" style="--c:var(--s${i+1});--oc:var(--o${i+1})" aria-label="Tiang sila ${i+1}">${ico(i+1)}<b>Sila ${i+1}</b><small></small></button>`).join('');
+function updHouse(){
+  const on=house.on;let rem=0,cr=0;
+  $$('#pillars .pil').forEach((p,i)=>{const c=on[i]&&((i>0&&!on[i-1])||(i<4&&!on[i+1]));
+    p.classList.toggle('off',!on[i]);p.classList.toggle('crack',!!c);p.setAttribute('aria-pressed',String(!on[i]));
+    p.querySelector('small').textContent=on[i]?(c?'Retak':'Kokoh'):'Dilepas';if(!on[i])rem++;if(c)cr++});
+  const tilt=on.reduce((a,v,i)=>a+(v?0:(i-2)*4),0),fall=rem>=3,sag=rem*9+(fall?50:0);
+  $('#roof').style.transform=`translateY(${sag}px) rotate(${fall?tilt+(tilt>=0?10:-10):tilt}deg)`;
+  $('#house').classList.toggle('fall',fall);
+  const st=Math.max(0,Math.round(((5-rem)*100-cr*50)/5));
+  const m=$('#hMeter');m.style.width=st+'%';m.style.background=st>=75?'var(--s3)':st>=40?'var(--s1)':'var(--s2)';
+  $('#hStat').textContent=rem===0?'Kokoh sempurna':fall?'Rumah roboh':st>=55?'Mulai goyah':'Hampir roboh';
+  $('#hNotes').innerHTML=rem===0?`<div class="callout c3">Semua tiang berdiri. Lima sila saling menopang, jadi rumah kita kokoh. Coba lepas satu tiang dan lihat akibatnya.</div>`:
+    on.map((v,i)=>v?'':`<div class="note" style="${sv(i)}"><b>Tanpa sila ${i+1}:</b> ${HM[i]}</div>`).join('')+(cr?`<div class="note" style="--c:var(--s1);--soft:var(--s1s)"><b>Perhatikan:</b> tiang di sebelahnya ikut retak. Satu sila yang lemah menggoyahkan sila lain.</div>`:'')}
+$$('#pillars .pil').forEach(p=>p.onclick=()=>{const i=+p.dataset.i;house.on[i]=house.on[i]?0:1;
+  if(!house.on[i]){house.tried.add(i);if(house.tried.size===5&&!house.awarded){house.awarded=true;sc.sim1=10;updPts();confetti()}}
+  updHouse()});
+$('#hReset').onclick=()=>{house.on=[1,1,1,1,1];updHouse()};
+updHouse();
+
+/* keputusan kelas */
+const KD=[
+ {t:'Kelas 6 akan membuat pentas seni. Kamu ketua panitia. Bagaimana menentukan acaranya?',o:[
+  {t:'Menentukan acara sendiri tanpa bertanya kepada teman.',e:[0,-5,-5,-20,-10],f:'Keputusan sepihak membuat teman merasa tidak dihargai. Musyawarah (sila 4) dan rasa adil (sila 5) ikut melemah.'},
+  {t:'Mengadakan musyawarah, semua boleh usul, lalu memilih bersama.',e:[0,5,10,20,5],f:'Semua didengar. Musyawarah menguatkan persatuan dan rasa adil.'},
+  {t:'Memilih acara yang disukai kelompokku saja.',e:[0,-5,-15,-10,-10],f:'Mementingkan kelompok sendiri memecah kelas dan membuat sebagian teman dirugikan.'}]},
+ {t:'Saat latihan, ada teman yang harus beribadah. Apa yang kamu lakukan?',o:[
+  {t:'Mengatur jadwal agar teman beribadah dulu, latihan dilanjutkan sesudahnya.',e:[20,10,5,5,5],f:'Menghormati ibadah (sila 1) membuat teman merasa dihargai (sila 2) dan kelas makin rukun (sila 3).'},
+  {t:'Meminta teman menunda ibadah supaya latihan cepat selesai.',e:[-20,-10,-5,0,-5],f:'Mengabaikan ibadah teman melemahkan sila 1 dan membuatnya merasa tidak dihormati.'},
+  {t:'Mengejek teman karena sering izin beribadah.',e:[-20,-20,-10,0,-5],f:'Ejekan melukai teman (sila 2) dan merusak kerukunan kelas (sila 3).'}]},
+ {t:'Waktunya membagi tugas membuat dekorasi. Bagaimana caramu?',o:[
+  {t:'Membagi tugas sesuai kemampuan sehingga tidak ada yang terlalu berat.',e:[0,10,5,5,20],f:'Pembagian yang adil (sila 5) menunjukkan sikap saling menghargai (sila 2).'},
+  {t:'Memberi tugas paling berat kepada teman yang tidak kusuka.',e:[0,-20,-10,0,-20],f:'Perlakuan tidak adil melukai teman (sila 2) dan membuatnya sulit bekerja sama (sila 3).'},
+  {t:'Membiarkan teman yang rajin mengerjakan semuanya.',e:[0,-5,-10,-5,-15],f:'Beban yang tidak seimbang itu tidak adil dan membuat kekompakan menurun.'}]},
+ {t:'Seorang teman baru pindahan dari daerah lain. Logat bicaranya berbeda. Apa yang kamu lakukan?',o:[
+  {t:'Mengajaknya bergabung dan belajar kata-kata dari daerahnya.',e:[0,10,20,5,5],f:'Menerima perbedaan membuat persatuan makin kuat.'},
+  {t:'Mengajak bermain hanya teman lama.',e:[0,-10,-15,0,-5],f:'Teman baru merasa tersisih. Persatuan kelas menjadi renggang.'},
+  {t:'Menertawakan logatnya.',e:[-5,-20,-20,0,-5],f:'Menertawakan perbedaan melukai perasaan teman dan merusak persatuan.'}]}];
+let kd={i:0,v:[50,50,50,50,50],picked:false};
+function barsHtml(v,d){return `<div class="bars">${S.map((s,i)=>`<div class="br" style="${sv(i)}"><span class="bd">${ico(i+1)}</span><div class="tr"><i style="width:${v[i]}%"></i></div><span>${v[i]}${d&&d[i]?` <span class="dl ${d[i]>0?'up':'dn'}">${d[i]>0?'+':''}${d[i]}</span>`:''}</span></div>`).join('')}</div>`}
+function kdStart(){kd={i:0,v:[50,50,50,50,50],picked:false};sc.sim2=0;updPts();kdShow()}
+function kdShow(){
+  if(kd.i>=KD.length)return kdEnd();
+  const q=KD[kd.i],opts=shuffle(q.o);kd.picked=false;
+  $('#kdBox').innerHTML=`<div class="prog"><span>Keputusan ${kd.i+1} dari ${KD.length}</span><div class="pbar"><i style="width:${kd.i/KD.length*100}%"></i></div></div>
+   <p>Meter di bawah menunjukkan seberapa kuat tiap sila di kelasmu. Satu keputusan bisa mengubah banyak meter sekaligus.</p>
+   <div id="kdBars">${barsHtml(kd.v)}</div>
+   <p class="qtext">${q.t}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.t}</button>`).join('')}</div>
+   <div id="kdFb" class="fb" hidden></div><button class="btn" id="kdNext" style="margin-top:.8rem" hidden>${kd.i===KD.length-1?'Lihat Hasil':'Keputusan Berikutnya'}</button>`;
+  $$('#kdBox .opt').forEach(b=>b.onclick=()=>{
+    if(kd.picked)return;kd.picked=true;const o=opts[+b.dataset.k];
+    const nv=kd.v.map((x,i)=>Math.max(0,Math.min(100,x+o.e[i]))),d=nv.map((x,i)=>x-kd.v[i]);
+    $$('#kdBox .opt').forEach(x=>x.disabled=true);b.classList.add(o.e.reduce((a,c)=>a+c,0)>=0?'ok':'no');
+    kd.v=nv;$('#kdBars').innerHTML=barsHtml(nv.map((x,i)=>x-d[i]),null);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#kdBars').innerHTML=barsHtml(nv,d)}));
+    const f=$('#kdFb');f.hidden=false;f.className='fb '+(o.e.reduce((a,c)=>a+c,0)>=0?'good':'bad');f.textContent=o.f;
+    $('#kdNext').hidden=false});
+  $('#kdNext').onclick=()=>{kd.i++;kdShow()}}
+function kdEnd(){
+  const avg=Math.round(kd.v.reduce((a,b)=>a+b,0)/5),low=kd.v.indexOf(Math.min(...kd.v)),pts=Math.round(avg*.4);sc.sim2=pts;updPts();
+  const s=avg>=75?3:avg>=60?2:avg>=45?1:0;if(s>=2)confetti();
+  $('#kdBox').innerHTML=`<div class="res"><h3>Hasil Simulasi</h3>${starRow(s)}${barsHtml(kd.v)}
+   <p class="big">Rata-rata ${avg}</p>
+   <p>${avg>=75?'Lima sila di kelasmu kuat dan saling menguatkan!':'Beberapa sila masih lemah. Coba pilih keputusan yang menguatkan banyak sila sekaligus.'}</p>
+   <p>Sila yang paling lemah: <b>sila ${low+1} (${S[low].pendek})</b>. Keputusan yang melemahkan satu sila biasanya ikut menggoyahkan sila lain, karena Pancasila satu kesatuan yang utuh.</p>
+   <button class="btn" id="kdAgain">Coba Lagi</button> <a class="btn green" href="#main">Ke Permainan</a></div>`;
+  $('#kdAgain').onclick=kdStart}
+kdStart();
+
+/* kuis kilat */
+const QZ=[
+ {q:'Pohon beringin adalah lambang sila ke berapa?',o:['Sila ke-3','Sila ke-1','Sila ke-2','Sila ke-5'],e:'Pohon beringin melambangkan persatuan, yaitu sila ke-3: Persatuan Indonesia.'},
+ {q:'Mengapa Pancasila disebut satu kesatuan yang utuh?',o:['Karena kelima sila saling berkaitan dan tidak boleh dipisahkan','Karena hanya sila pertama yang penting','Karena kelima sila berdiri sendiri-sendiri','Karena kita boleh memilih sila yang disukai'],e:'Kelima sila saling menjiwai dan saling menguatkan, jadi tidak boleh dipisah-pisahkan.'},
+ {q:'Kita percaya kepada Tuhan, lalu belajar menyayangi sesama. Sila mana yang saling berkaitan?',o:['Sila 1 dan sila 2','Sila 3 dan sila 4','Sila 4 dan sila 5','Sila 2 dan sila 5'],e:'Ketuhanan (sila 1) menjiwai kemanusiaan yang adil dan beradab (sila 2).'},
+ {q:'Siswa berbeda suku tetap rukun, lalu memutuskan acara kelas lewat musyawarah. Sila yang paling tampak adalah ...',o:['Sila 3 dan sila 4','Sila 1 dan sila 2','Sila 2 dan sila 5','Sila 1 dan sila 5'],e:'Rukun walau berbeda (sila 3) dan memutuskan lewat musyawarah (sila 4).'},
+ {q:'Jika sila ke-2 diabaikan, apa yang mungkin terjadi pada persatuan (sila ke-3)?',o:['Persatuan menjadi rapuh karena orang saling menyakiti','Persatuan menjadi lebih kuat','Persatuan tidak terpengaruh sama sekali','Hanya sila pertama yang terpengaruh'],e:'Sila saling berkaitan. Tanpa sikap adil dan beradab, persatuan mudah retak.'},
+ {q:'Sikap yang sesuai dengan sila ke-4 adalah ...',o:['Menerima hasil musyawarah walau pendapatku tidak dipilih','Memaksakan pendapatku kepada semua teman','Marah dan pergi saat kalah suara','Tidak mau ikut rapat kelas'],e:'Sila ke-4 mengajarkan kita mengambil keputusan bersama dan menghormati hasilnya.'},
+ {q:'Guru membagi tugas piket sesuai kemampuan dan semua mendapat bagian yang adil. Ini wujud sila ke ...',o:['Sila ke-5','Sila ke-1','Sila ke-3','Sila ke-2'],e:'Pembagian yang adil adalah wujud sila ke-5: Keadilan Sosial bagi Seluruh Rakyat Indonesia.'},
+ {q:'Musyawarah yang bijak menghasilkan keputusan adil untuk semua. Hubungan sila mana yang ditunjukkan?',o:['Sila ke-4 menguatkan sila ke-5','Sila ke-4 tidak ada hubungan dengan sila ke-5','Sila ke-1 menggantikan sila ke-4','Sila ke-2 menggantikan sila ke-5'],e:'Keputusan dari musyawarah (sila 4) membuat keadilan (sila 5) dirasakan semua orang.'}];
+let qz={i:0,order:[]};
+function qzStart(){qz.order=shuffle(QZ.map((_,i)=>i));qz.i=0;sc.quiz=0;updPts();qzShow()}
+function qzShow(){
+  if(qz.i>=QZ.length)return qzEnd();
+  const q=QZ[qz.order[qz.i]],opts=shuffle(q.o.map((t,k)=>({t,ok:k===0})));
+  $('#quizBox').innerHTML=`<div class="prog"><span>Soal ${qz.i+1} dari ${QZ.length}</span><div class="pbar"><i style="width:${qz.i/QZ.length*100}%"></i></div></div>
+   <p class="qtext">${q.q}</p><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o.ok}">${o.t}</button>`).join('')}</div>
+   <div id="qfb" class="fb" hidden></div><button class="btn" id="qnext" style="margin-top:.8rem" hidden>${qz.i===QZ.length-1?'Lihat Hasil':'Soal Berikutnya'}</button>`;
+  $$('#quizBox .opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='true';
+    $$('#quizBox .opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});if(!ok)b.classList.add('no');
+    if(ok){sc.quiz+=10;updPts()}
+    const f=$('#qfb');f.hidden=false;f.className='fb '+(ok?'good':'bad');f.textContent=(ok?'Benar! +10 poin. ':'Belum tepat. ')+q.e;
+    $('#qnext').hidden=false});
+  $('#qnext').onclick=()=>{qz.i++;qzShow()}}
+function qzEnd(){const n=sc.quiz/10,s=n>=7?3:n>=5?2:n>=3?1:0;if(s===3)confetti();
+  $('#quizBox').innerHTML=`<div class="res"><h3>Hasil Kuis Kilat</h3>${starRow(s)}<p class="big">${n} dari ${QZ.length} benar</p>
+   <p>${n>=7?'Luar biasa! Kamu paham keterkaitan kelima sila.':n>=5?'Bagus! Sedikit lagi sempurna.':'Ayo ulangi bagian Materi, lalu coba lagi.'}</p>
+   <button class="btn" id="qagain">Main Lagi</button> <button class="btn green" id="qnx">Coba Susun Urutan</button></div>`;
+  $('#qagain').onclick=qzStart;$('#qnx').onclick=()=>gotoTab('gm','order')}
+qzStart();
+
+/* susun urutan */
+let od={next:0,mis:0};
+function odStart(){od={next:0,mis:0};sc.order=0;updPts();
+  $('#orderBox').innerHTML=`<h3>Susun lima sila dengan urutan yang benar</h3><p>Ketuk sila yang pertama, lalu kedua, dan seterusnya.</p>
+   <div class="minfo" style="font-weight:800">Salah: <b id="odMis">0</b></div>
+   <div class="slots" id="slots">${S.map((_,i)=>`<div class="slot" id="slot${i}" style="${sv(i)}"><em>${i+1}</em><span></span></div>`).join('')}</div>
+   <div class="chs" id="chs">${shuffle(S.map((s,i)=>i)).map(i=>`<button class="ch" data-i="${i}" style="${sv(i)}">${S[i].nama}</button>`).join('')}</div>
+   <div id="odFb"></div>`;
+  $$('#chs .ch').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+    if(i===od.next){const sl=$(`#slot${i}`);sl.classList.add('f');sl.querySelector('span').textContent=S[i].pendek+' · '+S[i].lambang;b.hidden=true;od.next++;
+      if(od.next===5){sc.order=Math.max(10,30-5*od.mis);updPts();if(od.mis<=1)confetti();
+        $('#odFb').innerHTML=`<div class="fb good">Urutan benar! +${sc.order} poin. Sila-sila ini saling menjiwai dari sila 1 sampai sila 5. <button class="btn" id="odAgain" style="margin-left:.6rem">Main Lagi</button></div>`;$('#odAgain').onclick=odStart}}
+    else{od.mis++;$('#odMis').textContent=od.mis;b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}})}
+odStart();
+
+/* detektif sila */
+const DT=[
+ {s:'Dewi berdoa bersama teman sebelum ujian dimulai.',a:0,x:'Berdoa adalah wujud sila 1. Dewi juga menghormati teman yang berdoa dengan caranya sendiri, ini terkait sila 2.'},
+ {s:'Budi menolong Rani yang jatuh di lapangan tanpa bertanya dari mana asalnya.',a:1,x:'Menolong tanpa membeda-bedakan adalah sila 2. Sikap ini juga membuat kelas makin rukun, terkait sila 3.'},
+ {s:'Anak dari Papua, Jawa, dan Sumatra bermain bersama dan memakai baju adat di upacara.',a:2,x:'Rukun walau berbeda adalah sila 3. Mereka juga saling menghargai sebagai sesama manusia, terkait sila 2.'},
+ {s:'Kelas memilih ketua kelas lewat musyawarah dan semua menerima hasilnya.',a:3,x:'Memutuskan bersama adalah sila 4. Menerima hasilnya menjaga persatuan (sila 3) dan menghasilkan keputusan yang adil (sila 5).'},
+ {s:'Bu Guru membagikan buku sama rata untuk semua siswa.',a:4,x:'Pembagian yang adil adalah sila 5. Ini juga menghargai setiap siswa sebagai manusia, terkait sila 2.'},
+ {s:'Warga memperbaiki jembatan bersama-sama dan membagi tugas sesuai kemampuan.',a:2,x:'Gotong royong menunjukkan persatuan (sila 3). Tugas dibagi lewat kesepakatan (sila 4) dan adil (sila 5).'}];
+let dt={i:0,order:[]};
+function dtStart(){dt.order=shuffle(DT.map((_,i)=>i));dt.i=0;sc.det=0;updPts();dtShow()}
+function dtShow(){
+  if(dt.i>=DT.length)return dtEnd();
+  const q=DT[dt.order[dt.i]];
+  $('#detBox').innerHTML=`<div class="prog"><span>Kasus ${dt.i+1} dari ${DT.length}</span><div class="pbar"><i style="width:${dt.i/DT.length*100}%"></i></div></div>
+   <p>Baca kejadian ini. Sila mana yang paling tampak?</p><p class="sit">${q.s}</p>
+   <div class="opts">${S.map((s,i)=>`<button class="sb" data-i="${i}" style="${sv(i)}">Sila ${i+1}<br>${s.pendek}</button>`).join('')}</div>
+   <div id="dFb" class="fb" hidden></div><button class="btn" id="dNext" style="margin-top:.8rem" hidden>${dt.i===DT.length-1?'Lihat Hasil':'Kasus Berikutnya'}</button>`;
+  $$('#detBox .sb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===q.a;
+    $$('#detBox .sb').forEach(x=>{x.disabled=true});$(`#detBox .sb[data-i="${q.a}"]`).classList.add('ok');if(!ok)b.classList.add('no');
+    if(ok){sc.det+=10;updPts()}
+    const f=$('#dFb');f.hidden=false;f.className='fb '+(ok?'good':'bad');f.textContent=(ok?'Tepat! +10 poin. ':`Jawaban utama: sila ${q.a+1}. `)+q.x;
+    $('#dNext').hidden=false});
+  $('#dNext').onclick=()=>{dt.i++;dtShow()}}
+function dtEnd(){const n=sc.det/10,s=n>=5?3:n>=4?2:n>=2?1:0;if(s===3)confetti();
+  $('#detBox').innerHTML=`<div class="res"><h3>Hasil Detektif Sila</h3>${starRow(s)}<p class="big">${n} dari ${DT.length} tepat</p>
+   <p>Perhatikan bahwa hampir setiap kejadian memuat lebih dari satu sila. Itu bukti Pancasila satu kesatuan.</p>
+   <button class="btn" id="dAgain">Main Lagi</button> <a class="btn green" href="#penutup">Ke Penutup</a></div>`;
+  $('#dAgain').onclick=dtStart}
+dtStart();
+
+/* penutup */
+const JJ=[['Berdoa sebelum dan sesudah belajar','Menghormati teman yang beribadah dengan caranya','Jujur karena Tuhan Maha Melihat'],
+ ['Menolong teman yang kesulitan','Tidak mengejek atau merundung','Berbicara dan bersikap sopan'],
+ ['Bermain dengan semua teman tanpa memilih','Menggunakan bahasa Indonesia dengan baik','Ikut kerja bakti dengan semangat'],
+ ['Mendengarkan pendapat teman','Menerima hasil musyawarah','Menyampaikan pendapat dengan sopan'],
+ ['Berbagi dengan teman yang membutuhkan','Membagi tugas dengan adil','Tidak mengambil hak teman']];
+$('#selBox').innerHTML=S.map((s,i)=>`<label style="${sv(i)}" for="jj${i}">Sila ${i+1}: ${s.pendek}<select id="jj${i}"><option value="">Pilih sikapku</option>${JJ[i].map(t=>`<option>${t}</option>`).join('')}</select></label>`).join('');
+$('#mkJanji').onclick=()=>{const v=S.map((_,i)=>$(`#jj${i}`).value),j=$('#janji');j.hidden=false;
+  if(v.some(x=>!x)){j.innerHTML='<div class="fb bad" style="margin:0">Pilih satu sikap untuk setiap sila dulu ya.</div>';return}
+  j.innerHTML=`<h3>Janji Lima Sila</h3>`+v.map((t,i)=>`<div class="jl" style="${sv(i)}"><i>${i+1}</i><span>Aku akan ${t.charAt(0).toLowerCase()+t.slice(1)}.</span></div>`).join('')+`<p style="text-align:center;margin:.8rem 0 0"><b>Lima sila, satu kesatuan. Aku menjaganya setiap hari.</b></p>`;confetti()};
+$$('.ck input').forEach(c=>c.onchange=()=>{$('#ckOut').textContent=$$('.ck input:checked').length+' dari 3 sudah bisa'});
+const RM=['Tidak apa-apa. Ulangi bagian Materi pelan-pelan, lalu coba Simulasi lagi.','Bagus, kamu mulai paham. Coba main Detektif Sila sekali lagi.','Hebat! Kamu sudah paham keterkaitan kelima sila.','Keren! Coba jelaskan Rumah Pancasila kepada temanmu.'];
+$$('#scale button').forEach((b,k)=>b.onclick=()=>{$$('#scale button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const m=$('#scaleMsg');m.hidden=false;m.textContent=RM[k]});
+$('#saveR').onclick=()=>{$('#saveMsg').hidden=false};
+</script>
+
+</body></html>
